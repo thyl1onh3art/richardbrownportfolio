@@ -733,8 +733,93 @@ body.lightbox-open {
     text-align: center;
 }
 
+.project-actions--split {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
 .project-actions .home_button {
     margin-top: 0;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.project-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 32px 24px;
+    text-align: center;
+    text-decoration: none;
+    color: #222;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.17);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.14);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+.project-tile:focus-visible {
+    outline: 3px solid rgba(44, 83, 111, 0.85);
+    outline-offset: 4px;
+}
+
+.project-tile-icon {
+    width: 88px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #24384a;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.project-tile:hover .project-tile-icon,
+.project-tile:focus-visible .project-tile-icon {
+    transform: scale(1.08);
+}
+
+.project-tile-icon svg {
+    width: 44px;
+    height: 44px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.project-tile-icon svg path[fill],
+.project-tile-icon svg circle[fill] {
+    fill: none;
+}
+
+.vpn-evidence-button img {
+    max-height: 420px;
+}
+
+.project-tile-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #24384a;
+}
+
+.project-tile-desc {
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: #4e5964;
 }
 
 @media (max-width: 768px) {
@@ -749,12 +834,24 @@ body.lightbox-open {
     }
 
     .project-grid,
-    .evidence-grid {
+    .evidence-grid,
+    .projects-grid {
         grid-template-columns: 1fr;
     }
 
     .project-table th,
     .project-table td {
         padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-tile-icon {
+        transition: none;
+    }
+
+    .project-tile:hover .project-tile-icon,
+    .project-tile:focus-visible .project-tile-icon {
+        transform: none;
     }
 }
