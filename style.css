@@ -855,3 +855,57 @@ body.lightbox-open {
         transform: none;
     }
 }
+
+/* Shared navigation stays visible without covering the page content. */
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-shrink: 0;
+    width: 100%;
+    background: rgba(248, 250, 252, 0.96);
+    border-bottom: 1px solid rgba(36, 56, 74, 0.18);
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.1);
+}
+
+.site-nav-links {
+    display: flex;
+    justify-content: center;
+    gap: clamp(4px, 2vw, 24px);
+    padding: 8px 12px;
+    margin: 0 auto;
+    max-width: 1000px;
+}
+
+.site-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px clamp(8px, 2vw, 20px);
+    border-radius: 12px;
+    color: #24384a;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current] {
+    background: #24384a;
+    color: #fff;
+}
+
+.site-nav a:focus-visible {
+    outline: 3px solid #2c536f;
+    outline-offset: 2px;
+}
+
+html {
+    scroll-padding-top: 80px;
+}
+
+@media print {
+    .site-nav {
+        display: none;
+    }
+}
