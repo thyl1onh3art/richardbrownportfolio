@@ -18,79 +18,215 @@
   </div>
 </nav>
 
+<main class="page-sheet">
   <header>
-    <div class="header_con">
-      <div>
-        <div class="header_name">Richard Brown</div>
-        <div class="job_title">IT Support Trainee | Open University Computing Student</div>
-      </div>
-    </div>
+    <p class="page-kicker">IT support lab</p>
+    <h1>Active Directory Account Lockout Resolution</h1>
+    <p class="page-lead">Built a Windows domain lab, reproduced an employee account lockout, and restored access using Active Directory PowerShell tools. Verified recovery with a successful domain sign-in.</p>
   </header>
 
-  <main class="project-page">
-    <section class="project-hero">
-      <p class="project-kicker">IT Support Case Study · Virtual Lab</p>
-      <h1>Active Directory Account Lockout Resolution</h1>
-      <p class="project-intro">Built a Windows domain lab, reproduced an employee account lockout, and restored access using Active Directory PowerShell tools. Verified recovery with a successful domain sign-in.</p>
-      <div class="project-tags"><span>Active Directory</span><span>Windows Server 2025</span><span>Group Policy</span><span>PowerShell</span><span>IT Support</span></div>
-    </section>
-    <section class="project-grid">
-      <article class="project-card">
-        <h2>Environment</h2>
-        <p>Two Oracle VirtualBox machines connected through the internal <strong>LAB-NET</strong> network.</p>
-        <ul class="check-list">
-          <li><strong>DC01:</strong> Windows Server 2025, Active Directory Domain Services and DNS; 192.168.50.10.</li>
-          <li><strong>ALEX-PC:</strong> Windows 11 Enterprise Evaluation, joined to supportlab.test; 192.168.50.20, using DC01 for DNS.</li>
-          <li><strong>Directory:</strong> SupportLab organisational unit with Employees and Workstations OUs; fictional employee Alex Morgan.</li>
-        </ul>
-      </article>
-      <article class="project-card">
-        <h2>Simulated Support Ticket</h2>
-        <p><strong>LAB-001 · Resolved</strong></p>
-        <p><strong>Issue:</strong> Alex Morgan cannot sign in to the domain account on ALEX-PC following repeated incorrect password attempts.</p>
-        <p><strong>Impact:</strong> One test employee cannot access the workstation using their domain credentials.</p>
-        <p class="project-note">A deliberately reproduced incident in a personal lab, using a fictional employee account.</p>
-      </article>
-    </section>
-    <section class="project-section">
-      <h2>Diagnosis and Resolution</h2>
-      <ol>
-        <li><p><strong>Established the baseline.</strong> Confirmed domain sign-in worked and applied a policy of five invalid attempts, a 15-minute lockout, and a 15-minute counter reset. Verified the effective domain policy on DC01.</p></li>
-        <li><p><strong>Reproduced and confirmed the fault.</strong> Submitted incorrect passwords for the test account, then queried Active Directory. <code>LockedOut: True</code> confirmed a domain account lockout.</p></li>
-        <li><p><strong>Restored access.</strong> Unlocked the account and queried its status again to confirm <code>LockedOut: False</code>.</p></li>
-        <li><p><strong>Verified recovery.</strong> Signed in with Alex's correct password and checked the user, workstation and logon server: <code>supportlab\alex.morgan</code>, <code>ALEX-PC</code>, and <code>\\DC01</code>.</p></li>
-      </ol>
-      <pre class="ad-command"><code>Get-ADUser alex.morgan -Properties LockedOut | Format-List SamAccountName,LockedOut
-Unlock-ADAccount -Identity alex.morgan</code></pre>
-    </section>
-    <section class="project-section">
-      <h2>Evidence</h2>
-      <p>Select an image to inspect the configuration or result.</p>
-      <div class="ad-evidence-grid">
-<figure class="ad-evidence-item"><button type="button" class="evidence-placeholder evidence-placeholder--image" data-lightbox-src="images/ad-directory-structure.png" data-lightbox-caption="Employee account and organisational units in Active Directory." aria-label="Enlarge Directory structure evidence"><img src="images/ad-directory-structure.png" alt="Employee account and organisational units in Active Directory." loading="lazy"></button><figcaption><strong>Directory structure</strong><br>Employee account and organisational units in Active Directory.</figcaption></figure>
-<figure class="ad-evidence-item"><button type="button" class="evidence-placeholder evidence-placeholder--image" data-lightbox-src="images/ad-lockout-policy.png" data-lightbox-caption="Five invalid attempts trigger a 15-minute lockout, with a 15-minute counter reset." aria-label="Enlarge Lockout policy evidence"><img src="images/ad-lockout-policy.png" alt="Five invalid attempts trigger a 15-minute lockout, with a 15-minute counter reset." loading="lazy"></button><figcaption><strong>Lockout policy</strong><br>Five invalid attempts trigger a 15-minute lockout, with a 15-minute counter reset.</figcaption></figure>
-<figure class="ad-evidence-item"><button type="button" class="evidence-placeholder evidence-placeholder--image" data-lightbox-src="images/ad-account-locked.png" data-lightbox-caption="Active Directory reports LockedOut: True for alex.morgan." aria-label="Enlarge Diagnosis evidence"><img src="images/ad-account-locked.png" alt="Active Directory reports LockedOut: True for alex.morgan." loading="lazy"></button><figcaption><strong>Diagnosis</strong><br>Active Directory reports LockedOut: True for alex.morgan.</figcaption></figure>
-<figure class="ad-evidence-item"><button type="button" class="evidence-placeholder evidence-placeholder--image" data-lightbox-src="images/ad-account-unlocked.png" data-lightbox-caption="Unlock-ADAccount followed by confirmation that LockedOut is False." aria-label="Enlarge Resolution evidence"><img src="images/ad-account-unlocked.png" alt="Unlock-ADAccount followed by confirmation that LockedOut is False." loading="lazy"></button><figcaption><strong>Resolution</strong><br>Unlock-ADAccount followed by confirmation that LockedOut is False.</figcaption></figure>
-<figure class="ad-evidence-item"><button type="button" class="evidence-placeholder evidence-placeholder--image" data-lightbox-src="images/ad-signin-verified.png" data-lightbox-caption="Alex signed in on ALEX-PC with DC01 as the logon server." aria-label="Enlarge Recovery verified evidence"><img src="images/ad-signin-verified.png" alt="Alex signed in on ALEX-PC with DC01 as the logon server." loading="lazy"></button><figcaption><strong>Recovery verified</strong><br>Alex signed in on ALEX-PC with DC01 as the logon server.</figcaption></figure>      </div>
-    </section>
-    <section class="project-grid">
-      <article class="project-card"><h2>Outcome</h2><p>Restored the test employee's domain access and verified successful sign-in. The incident demonstrates a complete support workflow: reproduce the issue, confirm account state, apply the fix, and validate the user's access.</p></article>
-      <article class="project-card"><h2>Reflection</h2><p>Distinguished client-side sign-in delays from a confirmed Active Directory lockout. Used account state checks before and after remediation to support the resolution with evidence.</p><p>In a workplace, I would verify the requester's identity and investigate recurring lockouts, including stale saved credentials, before closing the ticket.</p></article>
-    </section>
-    <div class="project-actions project-actions--split"><a class="home_button" href="projects.html">All Projects</a><a class="home_button" href="index.html">Return to Home</a></div>
-  </main>  <footer class="footer">
-    <p>Richard Brown — IT Support and Technical Projects</p>
-  </footer>
-
-  <div id="evidenceLightbox" class="evidence-lightbox" hidden>
-    <div class="lightbox-backdrop" data-lightbox-close></div>
-    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
-      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close enlarged image">&times;</button>
-      <img class="lightbox-image" src="" alt="">
-      <p id="lightboxCaption" class="lightbox-caption"></p>
+  <section class="page-section" aria-labelledby="overview-heading">
+    <h2 id="overview-heading">Project overview</h2>
+    <div class="panel">
+      <p><strong>LAB-001 · Resolved</strong></p>
+      <p><strong>Issue:</strong> Alex Morgan cannot sign in to the domain account on ALEX-PC following repeated incorrect password attempts.</p>
+      <p><strong>Impact:</strong> One test employee cannot access the workstation using their domain credentials.</p>
+      <p class="note">A deliberately reproduced incident in a personal lab, using a fictional employee account.</p>
     </div>
-  </div>
+  </section>
 
-  <script src="project.js"></script>
+  <section class="page-section" aria-labelledby="objectives-heading">
+    <h2 id="objectives-heading">Project objectives</h2>
+    <div class="panel">
+      <ul>
+        <li>Build a Windows domain lab with a domain controller and a domain-joined client.</li>
+        <li>Reproduce an employee account lockout.</li>
+        <li>Restore access with Active Directory PowerShell tools.</li>
+        <li>Verify recovery with a successful domain sign-in.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="tech-heading">
+    <h2 id="tech-heading">Technologies used</h2>
+    <ul class="tech-list">
+      <li>Active Directory</li>
+      <li>Windows Server 2025</li>
+      <li>Group Policy</li>
+      <li>PowerShell</li>
+      <li>IT Support</li>
+    </ul>
+  </section>
+
+  <section class="page-section" aria-labelledby="implementation-heading">
+    <h2 id="implementation-heading">Implementation</h2>
+    <div class="panel">
+      <p>Two Oracle VirtualBox machines connected through the internal <strong>LAB-NET</strong> network.</p>
+      <ul>
+        <li><strong>DC01:</strong> Windows Server 2025, Active Directory Domain Services and DNS; 192.168.50.10.</li>
+        <li><strong>ALEX-PC:</strong> Windows 11 Enterprise Evaluation, joined to supportlab.test; 192.168.50.20, using DC01 for DNS.</li>
+        <li><strong>Directory:</strong> SupportLab organisational unit with Employees and Workstations OUs; fictional employee Alex Morgan.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="troubleshooting-heading">
+    <h2 id="troubleshooting-heading">Troubleshooting</h2>
+    <div class="panel">
+      <ol>
+        <li><strong>Established the baseline.</strong> Confirmed domain sign-in worked and applied a policy of five invalid attempts, a 15-minute lockout, and a 15-minute counter reset. Verified the effective domain policy on DC01.</li>
+        <li><strong>Reproduced and confirmed the fault.</strong> Submitted incorrect passwords for the test account, then queried Active Directory. <code>LockedOut: True</code> confirmed a domain account lockout.</li>
+        <li><strong>Restored access.</strong> Unlocked the account and queried its status again to confirm <code>LockedOut: False</code>.</li>
+      </ol>
+      <pre class="command"><code>Get-ADUser alex.morgan -Properties LockedOut | Format-List SamAccountName,LockedOut
+Unlock-ADAccount -Identity alex.morgan</code></pre>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="testing-heading">
+    <h2 id="testing-heading">Testing and verification</h2>
+    <div class="panel">
+      <p><strong>Verified recovery.</strong> Signed in with Alex's correct password and checked the user, workstation and logon server: <code>supportlab\alex.morgan</code>, <code>ALEX-PC</code>, and <code>\\DC01</code>.</p>
+      <p>Restored the test employee's domain access and verified successful sign-in. The incident demonstrates a complete support workflow: reproduce the issue, confirm account state, apply the fix, and validate the user's access.</p>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="evidence-heading">
+    <h2 id="evidence-heading">Screenshots and supporting evidence</h2>
+    <p>Select an image to inspect the configuration or result.</p>
+    <div class="ad-evidence-grid">
+      <figure class="ad-evidence-item">
+        <button type="button" class="evidence-placeholder evidence-placeholder--image" data-lightbox-src="images/ad-directory-structure.png" data-lightbox-caption="Employee account and organisational units in Active Directory." aria-label="Enlarge Directory structure evidence">
+          <img src="images/ad-directory-structure.png" alt="Employee account and organisational units in Active Directory." loading="lazy">
+          <span class="evidence-zoom-overlay">
+            <span class="evidence-zoom-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </span>
+            <span class="evidence-zoom-label">Click to enlarge</span>
+          </span>
+        </button>
+        <figcaption><strong>Directory structure</strong><br>Employee account and organisational units in Active Directory.</figcaption>
+      </figure>
+      <figure class="ad-evidence-item">
+        <button type="button" class="evidence-placeholder evidence-placeholder--image" data-lightbox-src="images/ad-lockout-policy.png" data-lightbox-caption="Five invalid attempts trigger a 15-minute lockout, with a 15-minute counter reset." aria-label="Enlarge Lockout policy evidence">
+          <img src="images/ad-lockout-policy.png" alt="Five invalid attempts trigger a 15-minute lockout, with a 15-minute counter reset." loading="lazy">
+          <span class="evidence-zoom-overlay">
+            <span class="evidence-zoom-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </span>
+            <span class="evidence-zoom-label">Click to enlarge</span>
+          </span>
+        </button>
+        <figcaption><strong>Lockout policy</strong><br>Five invalid attempts trigger a 15-minute lockout, with a 15-minute counter reset.</figcaption>
+      </figure>
+      <figure class="ad-evidence-item">
+        <button type="button" class="evidence-placeholder evidence-placeholder--image" data-lightbox-src="images/ad-account-locked.png" data-lightbox-caption="Active Directory reports LockedOut: True for alex.morgan." aria-label="Enlarge Diagnosis evidence">
+          <img src="images/ad-account-locked.png" alt="Active Directory reports LockedOut: True for alex.morgan." loading="lazy">
+          <span class="evidence-zoom-overlay">
+            <span class="evidence-zoom-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </span>
+            <span class="evidence-zoom-label">Click to enlarge</span>
+          </span>
+        </button>
+        <figcaption><strong>Diagnosis</strong><br>Active Directory reports LockedOut: True for alex.morgan.</figcaption>
+      </figure>
+      <figure class="ad-evidence-item">
+        <button type="button" class="evidence-placeholder evidence-placeholder--image" data-lightbox-src="images/ad-account-unlocked.png" data-lightbox-caption="Unlock-ADAccount followed by confirmation that LockedOut is False." aria-label="Enlarge Resolution evidence">
+          <img src="images/ad-account-unlocked.png" alt="Unlock-ADAccount followed by confirmation that LockedOut is False." loading="lazy">
+          <span class="evidence-zoom-overlay">
+            <span class="evidence-zoom-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </span>
+            <span class="evidence-zoom-label">Click to enlarge</span>
+          </span>
+        </button>
+        <figcaption><strong>Resolution</strong><br>Unlock-ADAccount followed by confirmation that LockedOut is False.</figcaption>
+      </figure>
+      <figure class="ad-evidence-item">
+        <button type="button" class="evidence-placeholder evidence-placeholder--image" data-lightbox-src="images/ad-signin-verified.png" data-lightbox-caption="Alex signed in on ALEX-PC with DC01 as the logon server." aria-label="Enlarge Recovery verified evidence">
+          <img src="images/ad-signin-verified.png" alt="Alex signed in on ALEX-PC with DC01 as the logon server." loading="lazy">
+          <span class="evidence-zoom-overlay">
+            <span class="evidence-zoom-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </span>
+            <span class="evidence-zoom-label">Click to enlarge</span>
+          </span>
+        </button>
+        <figcaption><strong>Recovery verified</strong><br>Alex signed in on ALEX-PC with DC01 as the logon server.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Skills demonstrated</h2>
+    <div class="panel">
+      <ul>
+        <li>Active Directory account state checks with PowerShell.</li>
+        <li>Account lockout policy configuration and verification on the domain controller.</li>
+        <li>Unlocking a domain account and confirming the change.</li>
+        <li>Domain sign-in verification against the logon server.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="lessons-heading">
+    <h2 id="lessons-heading">Lessons learned</h2>
+    <div class="panel">
+      <p>Distinguished client-side sign-in delays from a confirmed Active Directory lockout. Used account state checks before and after remediation to support the resolution with evidence.</p>
+      <p>In a workplace, I would verify the requester's identity and investigate recurring lockouts, including stale saved credentials, before closing the ticket.</p>
+    </div>
+  </section>
+
+  <div class="actions">
+    <a class="btn" href="projects.html">Return to Projects</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>Richard Brown — IT Support and Technical Projects</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="cv.html">CV</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</footer>
+
+<div id="evidenceLightbox" class="evidence-lightbox" hidden>
+  <div class="lightbox-backdrop" data-lightbox-close></div>
+  <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close enlarged image">&times;</button>
+    <img class="lightbox-image" src="" alt="">
+    <p id="lightboxCaption" class="lightbox-caption"></p>
+  </div>
+</div>
+
+<script src="project.js"></script>
 </body>
 </html>

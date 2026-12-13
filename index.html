@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Richard Brown | CV Website</title>
+    <meta name="description" content="Richard Brown, a computer science student focused on IT support, infrastructure and software development.">
+    <title>Richard Brown | IT Portfolio</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <nav class="site-nav" aria-label="Main navigation">
@@ -18,44 +18,96 @@
   </div>
 </nav>
 
-
-<header>
-    <div class="header_con">
-        <div class="logo"></div>
+<main class="page-sheet">
+    <header class="home-hero">
+        <img src="images/richard-brown.jpg" alt="Photo of Richard Brown" class="profile-oval">
         <div>
-            <div class="header_name">Richard Brown</div>
-            <div class="editor">Computer Science Student</div>
-        </div>
-    </div>
-</header>
-
-<main class="container">
-
-    <aside class="sidebar">
-        <img src="images/self_image_RBCV2.jpeg"
-             alt="Photo of Richard Brown"
-             class="profile-oval">
-    </aside>
-
-    <section class="main-content">
-
-        <div class="writing-space">
-            <p>
-                I am a Computer Science student with the Open University and an experienced Community Support Worker.
-                I am passionate about technology, software development, networking, and IT support, and I am currently
-                building my technical skills through academic study and personal projects.
+            <p class="page-kicker">IT portfolio</p>
+            <h1>Richard Brown</h1>
+            <p class="home-headline">Computer Science student focused on IT support, infrastructure and software development</p>
+            <p class="page-lead">
+                I am studying computer science at the Open University and building practical experience through workplace technical support and independent projects. I am interested in IT support, systems, networking and software development.
             </p>
+            <div class="actions">
+                <a class="btn" href="cv.html">View CV</a>
+                <a class="btn" href="projects.html">View projects</a>
+                <a class="btn" href="contact.html">Contact</a>
+            </div>
         </div>
+    </header>
 
-        <nav class="circles-row">
-            <a href="cv.html" class="circle">CV</a>
-            <a href="projects.html" class="circle">Projects</a>
-            <a href="contact.html" class="circle">Contact</a>
-        </nav>
-
+    <section class="page-section" aria-labelledby="routes-heading">
+        <h2 id="routes-heading">Explore</h2>
+        <div class="route-grid">
+            <a class="route-card" href="cv.html">
+                <h2>CV</h2>
+                <p>Skills, education, workplace IT support and technical projects.</p>
+            </a>
+            <a class="route-card" href="projects.html">
+                <h2>Projects</h2>
+                <p>Lab exercises and case studies with screenshots and notes.</p>
+            </a>
+            <a class="route-card" href="contact.html">
+                <h2>Contact</h2>
+                <p>Send a message about IT opportunities or professional enquiries.</p>
+            </a>
+        </div>
     </section>
 
+    <section class="page-section" aria-labelledby="featured-heading">
+        <h2 id="featured-heading">Featured projects</h2>
+        <div class="project-tiles">
+            <a class="project-tile" href="active-directory-lockout.html">
+                <span class="project-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="18" height="7" rx="2"></rect>
+                        <circle cx="7" cy="6.5" r="1"></circle>
+                        <path d="M12 10v4M5 17h14M5 17v4M19 17v4M12 14v7"></path>
+                    </svg>
+                </span>
+                <h2 class="project-tile-title">Active Directory account lockout</h2>
+                <p class="project-tile-desc">A Windows domain lab used to reproduce and resolve a simulated employee lockout.</p>
+            </a>
+            <a class="project-tile" href="project.html">
+                <span class="project-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="14" width="6" height="6" rx="1"></rect>
+                        <rect x="9" y="9" width="6" height="6" rx="1"></rect>
+                        <rect x="16" y="14" width="6" height="6" rx="1"></rect>
+                        <line x1="5" y1="14" x2="5" y2="11"></line>
+                        <line x1="5" y1="11" x2="12" y2="11"></line>
+                        <line x1="12" y1="11" x2="12" y2="9"></line>
+                        <line x1="12" y1="15" x2="19" y2="15"></line>
+                        <line x1="19" y1="15" x2="19" y2="14"></line>
+                    </svg>
+                </span>
+                <h2 class="project-tile-title">Home Network Lab</h2>
+                <p class="project-tile-desc">A Cisco Packet Tracer LAN with documented IPv4 addressing and connectivity tests.</p>
+            </a>
+            <a class="project-tile" href="windows-vpn-configuration.html">
+                <span class="project-tile-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+                        <circle cx="12" cy="16" r="1.5"></circle>
+                    </svg>
+                </span>
+                <h2 class="project-tile-title">Windows 11 VPN configuration</h2>
+                <p class="project-tile-desc">A VPN client setup exercise. This was not a VPN server deployment.</p>
+            </a>
+        </div>
+    </section>
 </main>
+
+<footer class="site-footer">
+    <p>Richard Brown — IT Support and Technical Projects</p>
+    <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="cv.html">CV</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</footer>
 
 </body>
 </html>

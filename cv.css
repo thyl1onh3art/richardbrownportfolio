@@ -1,0 +1,269 @@
+/* CV page layout. Colours and type come from the shared variables in style.css. */
+
+.cv-page {
+    color: var(--navy);
+}
+
+.cv-sheet {
+    width: min(980px, 92%);
+    margin: 28px auto 48px;
+    padding: 36px 40px 32px;
+    background: var(--paper);
+    color: var(--navy);
+    border-radius: var(--radius-sheet);
+    border: 1px solid rgba(36, 56, 74, 0.12);
+    box-shadow: var(--shadow);
+}
+
+.cv-header {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-bottom: 24px;
+    border-bottom: 3px solid var(--navy);
+}
+
+.cv-header .cv-portrait {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.cv-identity h1 {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.cv-headline {
+    margin: 0 0 8px;
+    color: var(--slate);
+    font-size: 1.05rem;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.cv-location {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+}
+
+.cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.cv-button {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.cv-button:hover,
+.cv-button:focus-visible {
+    background: var(--navy-dark);
+    outline: 3px solid var(--muted);
+    outline-offset: 2px;
+}
+
+.cv-section {
+    margin-top: 32px;
+}
+
+.cv-section > h2 {
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    color: var(--navy);
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+}
+
+.cv-profile p {
+    margin: 0 0 12px;
+    color: var(--ink);
+    line-height: 1.65;
+}
+
+.cv-profile p:last-child {
+    margin-bottom: 0;
+}
+
+.cv-skill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.cv-skill-card,
+.cv-project-card,
+.cv-panel {
+    padding: 18px 20px;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    background: var(--wash);
+    box-shadow: var(--shadow-card);
+}
+
+.cv-skill-card h3,
+.cv-project-card h3,
+.cv-panel h3 {
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: 1.05rem;
+}
+
+.cv-skill-card ul,
+.cv-project-card ul,
+.cv-panel ul {
+    margin: 0;
+    padding-left: 1.15rem;
+}
+
+.cv-skill-card li,
+.cv-project-card li,
+.cv-panel li {
+    margin: 5px 0;
+    color: var(--slate);
+    line-height: 1.45;
+}
+
+.cv-projects {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cv-project-card {
+    background: var(--paper);
+    border-left: 4px solid var(--navy);
+}
+
+.cv-project-kicker {
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cv-project-card > p {
+    margin: 0 0 10px;
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+.cv-note {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.cv-project-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--navy);
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.cv-project-link:hover,
+.cv-project-link:focus-visible {
+    color: var(--navy-dark);
+    outline: 3px solid var(--muted);
+    outline-offset: 2px;
+}
+
+.cv-role {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.cv-footer {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+}
+
+.cv-footer p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .cv-sheet {
+        width: min(94%, 700px);
+        padding: 24px 18px 22px;
+    }
+
+    .cv-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cv-actions {
+        justify-content: center;
+    }
+
+    .cv-skill-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .cv-page {
+        background: #fff;
+        color: #000;
+    }
+
+    .cv-sheet {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .cv-actions,
+    .cv-footer .cv-actions,
+    .site-nav {
+        display: none;
+    }
+
+    .cv-skill-card,
+    .cv-project-card,
+    .cv-panel {
+        break-inside: avoid;
+        box-shadow: none;
+        background: #fff;
+    }
+
+    .cv-section {
+        break-inside: avoid;
+    }
+
+    .cv-project-link {
+        color: #000;
+    }
+
+    .cv-project-link::after {
+        content: " (" attr(href) ")";
+        font-weight: normal;
+        font-size: 0.85em;
+    }
+}

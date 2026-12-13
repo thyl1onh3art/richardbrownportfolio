@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Online CV for Richard Brown, a computer science student seeking IT support, systems and software development roles.">
     <title>CV | Richard Brown</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cv.css">
 </head>
-
-<body>
+<body class="cv-page">
 
 <nav class="site-nav" aria-label="Main navigation">
   <div class="site-nav-links">
@@ -18,85 +19,217 @@
   </div>
 </nav>
 
-
-<section class="wrapper">
-
-<!-- ================= EXPERIENCE ================= -->
-<section id="experience" class="section">
-    <h2>Professional Experience</h2>
-
-    <div class="project-card">
-        <h3>Community Support Worker</h3>
-        <p class="project-subtitle">
-            <strong>[Employer Name]</strong> |
-            <span>[Month Year] – Present</span>
-        </p>
-
-        <p>
-            Provide high-quality support to adults with learning disabilities while
-            maintaining accurate records, ensuring their wellbeing, and working
-            collaboratively within a multidisciplinary team. Alongside my primary
-            role, I am recognised as the team's <strong>Computer Champion</strong>,
-            providing first-line IT support and assisting colleagues with technical
-            issues.
-        </p>
-
-        <h4>Key Responsibilities</h4>
-        <ul>
-            <li>Deliver person-centred care while promoting dignity, independence and safety.</li>
-            <li>Troubleshoot Windows PCs, printers and software issues for colleagues.</li>
-            <li>Provide first-line IT support and liaise with technical teams when required.</li>
-            <li>Use Microsoft 365 applications including Outlook, Teams, Excel and Word.</li>
-            <li>Maintain accurate electronic records while ensuring GDPR compliance.</li>
-            <li>Prioritise workload and respond effectively in fast-paced environments.</li>
-            <li>Communicate professionally with service users, families and healthcare professionals.</li>
-            <li>Train and support new members of staff with systems and procedures.</li>
-            <li>Identify problems quickly and implement practical solutions.</li>
-        </ul>
-
-        <h4>Skills Demonstrated</h4>
-        <div class="future-grid">
-            <span>IT Support</span>
-            <span>Windows 10/11</span>
-            <span>Microsoft 365</span>
-            <span>Troubleshooting</span>
-            <span>Customer Service</span>
-            <span>Problem Solving</span>
-            <span>GDPR</span>
-            <span>Communication</span>
-            <span>Documentation</span>
-            <span>Teamwork</span>
+<main class="cv-sheet">
+    <header class="cv-header">
+        <figure class="cv-portrait">
+            <img src="images/richard-brown.jpg" alt="Photo of Richard Brown" class="profile-oval">
+        </figure>
+        <div class="cv-identity">
+            <h1>Richard Brown</h1>
+            <p class="cv-headline">IT Support | Software Development | Computer Science Student</p>
+            <p class="cv-location">Ashford, Kent, United Kingdom</p>
+            <div class="cv-actions">
+                <a class="cv-button" href="projects.html">View projects</a>
+                <a class="cv-button" href="contact.html">Contact</a>
+            </div>
         </div>
-    </div>
-</section>
+    </header>
 
-<section id="technical-projects" class="section">
-    <h2>Technical Projects</h2>
-    <div class="project-card">
-        <h3>Active Directory Account Lockout Resolution</h3>
-        <p>Built a Windows Server domain lab with a Windows 11 client, configured account lockout policy through Group Policy, and resolved a simulated employee lockout using PowerShell. Verified restored access with a successful domain sign-in.</p>
-        <p><a href="active-directory-lockout.html">View project write-up</a></p>
-    </div>
-
-    <div class="project-card">
-        <h3>Windows 11 VPN Configuration</h3>
+    <section class="cv-section cv-profile" aria-labelledby="profile-heading">
+        <h2 id="profile-heading">Professional profile</h2>
         <p>
-            Configured Windows 11’s built-in VPN client with VPNBook’s PPTP service: server address,
-            protocol selection and username/password authentication, documented with redacted screenshot evidence.
-            Client configuration learning exercise (not VPN server deployment).
+            I am a Computer Science student at the Open University, developing practical technical skills through independent projects, workplace IT support and university study.
         </p>
         <p>
-            <a href="windows-vpn-configuration.html">View project write-up</a>
+            My technical interests include IT infrastructure, systems administration, networking, software development and artificial intelligence. I take a methodical approach to troubleshooting, investigating unfamiliar technical issues, testing solutions and documenting findings.
         </p>
-    </div>
-</section>
+        <p>
+            I am seeking an opportunity within the IT industry where I can apply my technical knowledge, develop professional experience and continue expanding my skills.
+        </p>
+    </section>
 
-    <footer class="footer">
-        <p>&copy; 2026 Richard Brown</p>
-        <a href="index.html" class="home_button">Return to Home</a>
+    <section class="cv-section" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Technical skills</h2>
+        <div class="cv-skill-grid">
+            <article class="cv-skill-card">
+                <h3>IT Support and Systems Administration</h3>
+                <ul>
+                    <li>Windows 10 and 11</li>
+                    <li>Windows Server</li>
+                    <li>Active Directory</li>
+                    <li>Group Policy</li>
+                    <li>PowerShell</li>
+                    <li>Microsoft 365</li>
+                    <li>Hardware and software troubleshooting</li>
+                    <li>First-line technical support</li>
+                    <li>Technical escalation</li>
+                    <li>Linux fundamentals</li>
+                </ul>
+            </article>
+            <article class="cv-skill-card">
+                <h3>Networking and Infrastructure</h3>
+                <ul>
+                    <li>TCP/IP and IPv4 addressing</li>
+                    <li>Network troubleshooting</li>
+                    <li>Cisco Packet Tracer</li>
+                    <li>LAN configuration</li>
+                    <li>VPN client configuration</li>
+                    <li>VirtualBox</li>
+                    <li>Docker</li>
+                    <li>Docker Compose</li>
+                </ul>
+            </article>
+            <article class="cv-skill-card">
+                <h3>Software Development</h3>
+                <ul>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>SQL — currently studying</li>
+                    <li>Object-oriented programming</li>
+                    <li>Relational databases</li>
+                    <li>Web application development</li>
+                    <li>WordPress</li>
+                </ul>
+            </article>
+            <article class="cv-skill-card">
+                <h3>Development Tools and Practices</h3>
+                <ul>
+                    <li>Git</li>
+                    <li>GitHub</li>
+                    <li>Visual Studio Code</li>
+                    <li>Cursor</li>
+                    <li>AI-assisted development</li>
+                    <li>Application deployment</li>
+                    <li>Software testing</li>
+                    <li>Version control</li>
+                    <li>Technical documentation</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Technical projects</h2>
+        <div class="cv-projects">
+            <article class="cv-project-card">
+                <p class="cv-project-kicker">Personal project</p>
+                <h3>SHARE — Personal SaaS Application</h3>
+                <p>Developing and maintaining a live web application designed to help users manage shared financial responsibilities.</p>
+                <ul>
+                    <li>Multi-user account functionality.</li>
+                    <li>Source code management through GitHub.</li>
+                    <li>Application deployment and maintenance.</li>
+                    <li>Investigation of application and infrastructure issues.</li>
+                    <li>Testing and implementing improvements.</li>
+                    <li>Early user feedback and iterative development.</li>
+                </ul>
+            </article>
+
+            <article class="cv-project-card">
+                <p class="cv-project-kicker">Personal project</p>
+                <h3>ATLAS — Local AI Assistant</h3>
+                <p>Developed a locally hosted AI assistant environment using containerised infrastructure and a custom browser-based interface.</p>
+                <ul>
+                    <li>Docker and Docker Compose.</li>
+                    <li>Isolated container networks.</li>
+                    <li>Controlled webpage access.</li>
+                    <li>AI-assisted software development.</li>
+                    <li>Service and connectivity troubleshooting.</li>
+                    <li>Investigation of service errors and timeouts.</li>
+                    <li>Git version control.</li>
+                </ul>
+            </article>
+
+            <article class="cv-project-card">
+                <p class="cv-project-kicker">Practical lab</p>
+                <h3>Active Directory — Account Lockout Resolution</h3>
+                <p>Created a Windows Server domain environment with a Windows 11 client to simulate a workplace IT support scenario. This was a lab exercise, not commercial IT employment.</p>
+                <ul>
+                    <li>Active Directory administration.</li>
+                    <li>Group Policy configuration.</li>
+                    <li>Account lockout troubleshooting.</li>
+                    <li>PowerShell.</li>
+                    <li>Verification of restored user access.</li>
+                </ul>
+                <a class="cv-project-link" href="active-directory-lockout.html">View project write-up</a>
+            </article>
+
+            <article class="cv-project-card">
+                <p class="cv-project-kicker">Practical lab</p>
+                <h3>Home Network Lab</h3>
+                <p>Designed and tested a simulated local area network using Cisco Packet Tracer. This was a networking lab, not a production network deployment.</p>
+                <ul>
+                    <li>IPv4 addressing.</li>
+                    <li>Network topology design.</li>
+                    <li>Network configuration.</li>
+                    <li>Connectivity testing.</li>
+                    <li>Networking fundamentals.</li>
+                </ul>
+                <a class="cv-project-link" href="project.html">View project write-up</a>
+            </article>
+
+            <article class="cv-project-card">
+                <p class="cv-project-kicker">Practical lab</p>
+                <h3>Windows 11 VPN Configuration</h3>
+                <p>Configured and documented a Windows 11 VPN client as a practical networking exercise. This was client configuration only, not a VPN server deployment.</p>
+                <ul>
+                    <li>VPN protocol configuration.</li>
+                    <li>User authentication.</li>
+                    <li>Windows networking settings.</li>
+                    <li>Technical documentation.</li>
+                </ul>
+                <a class="cv-project-link" href="windows-vpn-configuration.html">View project write-up</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Workplace IT experience</h2>
+        <article class="cv-panel">
+            <h3>Computer Champion — Workplace Technical Support</h3>
+            <p class="cv-role">Technical support carried out alongside my primary employment, not a dedicated IT engineer role.</p>
+            <p>Alongside my primary employment responsibilities, I support colleagues with everyday technical issues and workplace systems.</p>
+            <ul>
+                <li>First-line technical support.</li>
+                <li>Windows troubleshooting.</li>
+                <li>Printer and software troubleshooting.</li>
+                <li>Microsoft 365 applications.</li>
+                <li>Escalating technical issues when required.</li>
+                <li>Supporting colleagues with digital systems.</li>
+                <li>Maintaining accurate electronic records.</li>
+                <li>Communicating technical information clearly.</li>
+                <li>Responsible handling of sensitive information.</li>
+            </ul>
+        </article>
+    </section>
+
+    <section class="cv-section" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <article class="cv-panel">
+            <h3>The Open University</h3>
+            <p class="cv-role">Computer Science — part-time degree in progress.</p>
+            <p>Areas of study include:</p>
+            <ul>
+                <li>Software engineering.</li>
+                <li>Object-oriented programming.</li>
+                <li>Programming fundamentals.</li>
+                <li>Relational databases and SQL.</li>
+                <li>Web technologies.</li>
+                <li>IT service management.</li>
+                <li>Technical documentation.</li>
+                <li>Collaborative development.</li>
+            </ul>
+        </article>
+    </section>
+
+    <footer class="cv-footer">
+        <p>Richard Brown — Ashford, Kent</p>
+        <div class="cv-actions">
+            <a class="cv-button" href="projects.html">View projects</a>
+            <a class="cv-button" href="contact.html">Contact</a>
+        </div>
     </footer>
-
-</section>
+</main>
 
 </body>
 </html>

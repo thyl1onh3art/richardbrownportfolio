@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Richard Brown's technical portfolio projects.">
+  <meta name="description" content="Technical projects by Richard Brown, including Active Directory, networking and VPN labs.">
   <title>Projects | Richard Brown</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -18,69 +18,68 @@
   </div>
 </nav>
 
+<main class="page-sheet">
   <header>
-    <div class="header_con">
-      <div>
-        <div class="header_name">Richard Brown</div>
-        <div class="job_title">IT Support Trainee | Open University Computing Student</div>
-      </div>
-    </div>
+    <p class="page-kicker">Portfolio</p>
+    <h1>Projects</h1>
+    <p class="page-lead">Practical lab work and case studies. Each write-up separates a learning exercise from commercial IT employment.</p>
   </header>
 
-  <main class="project-page projects-page">
-    <section class="project-hero">
-      <p class="project-kicker">Portfolio</p>
-      <h1>Projects</h1>
-      <p class="project-intro">
-        Select a project to view the full write-up, diagrams, and evidence.
-      </p>
-    </section>
+  <section class="page-section" aria-labelledby="project-list-heading">
+    <h2 id="project-list-heading">Case studies</h2>
+    <div class="project-tiles">
+      <a class="project-tile" href="active-directory-lockout.html">
+        <span class="project-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="7" rx="2"></rect>
+            <circle cx="7" cy="6.5" r="1"></circle>
+            <path d="M12 10v4M5 17h14M5 17v4M19 17v4M12 14v7"></path>
+          </svg>
+        </span>
+        <h2 class="project-tile-title">Active Directory Account Lockout Resolution</h2>
+        <p class="project-tile-desc">Windows domain lab and a simulated lockout with verified recovery.</p>
+      </a>
 
-    <section class="project-section">
-      <div class="projects-grid">
-        <a class="project-tile" href="active-directory-lockout.html" aria-label="View Active Directory Account Lockout Resolution project">
-          <span class="project-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="2"></rect><circle cx="7" cy="6.5" r="1"></circle><path d="M12 10v4M5 17h14M5 17v4M19 17v4M12 14v7"></path></svg></span>
-          <span class="project-tile-title">Active Directory Account Lockout Resolution</span>
-          <span class="project-tile-desc">Windows domain lab, Group Policy, and a simulated support ticket with verified recovery</span>
-        </a>
-        <a class="project-tile" href="project.html" aria-label="View Home Network Lab project">
-          <span class="project-tile-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="2" y="14" width="6" height="6" rx="1"></rect>
-              <rect x="9" y="9" width="6" height="6" rx="1"></rect>
-              <rect x="16" y="14" width="6" height="6" rx="1"></rect>
-              <line x1="5" y1="14" x2="5" y2="11"></line>
-              <line x1="5" y1="11" x2="12" y2="11"></line>
-              <line x1="12" y1="11" x2="12" y2="9"></line>
-              <line x1="12" y1="15" x2="19" y2="15"></line>
-              <line x1="19" y1="15" x2="19" y2="14"></line>
-            </svg>
-          </span>
-          <span class="project-tile-title">Home Network Lab</span>
-          <span class="project-tile-desc">Cisco Packet Tracer LAN design, IPv4, and connectivity testing</span>
-        </a>
+      <a class="project-tile" href="project.html">
+        <span class="project-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="14" width="6" height="6" rx="1"></rect>
+            <rect x="9" y="9" width="6" height="6" rx="1"></rect>
+            <rect x="16" y="14" width="6" height="6" rx="1"></rect>
+            <line x1="5" y1="14" x2="5" y2="11"></line>
+            <line x1="5" y1="11" x2="12" y2="11"></line>
+            <line x1="12" y1="11" x2="12" y2="9"></line>
+            <line x1="12" y1="15" x2="19" y2="15"></line>
+            <line x1="19" y1="15" x2="19" y2="14"></line>
+          </svg>
+        </span>
+        <h2 class="project-tile-title">Home Network Lab</h2>
+        <p class="project-tile-desc">Cisco Packet Tracer LAN with documented IPv4 addressing and connectivity tests.</p>
+      </a>
 
-        <a class="project-tile" href="windows-vpn-configuration.html" aria-label="View Windows 11 VPN Configuration project">
-          <span class="project-tile-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="5" y="11" width="14" height="10" rx="2"></rect>
-              <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
-              <circle cx="12" cy="16" r="1.5"></circle>
-            </svg>
-          </span>
-          <span class="project-tile-title">Windows 11 VPN Configuration</span>
-          <span class="project-tile-desc">Built-in VPN client setup, authentication, and documented evidence</span>
-        </a>
-      </div>
-    </section>
-
-    <div class="project-actions">
-      <a class="home_button" href="index.html">Return to Home</a>
+      <a class="project-tile" href="windows-vpn-configuration.html">
+        <span class="project-tile-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+            <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+            <circle cx="12" cy="16" r="1.5"></circle>
+          </svg>
+        </span>
+        <h2 class="project-tile-title">Windows 11 VPN Configuration</h2>
+        <p class="project-tile-desc">VPN client setup on Windows 11. This was not a VPN server.</p>
+      </a>
     </div>
-  </main>
+  </section>
+</main>
 
-  <footer class="footer">
-    <p>Richard Brown — IT Support and Technical Projects</p>
-  </footer>
+<footer class="site-footer">
+  <p>Richard Brown — IT Support and Technical Projects</p>
+  <nav aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="cv.html">CV</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</footer>
 </body>
 </html>
